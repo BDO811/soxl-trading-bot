@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Local state and logs
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+logs/
+state/
+# Secrets
+.env
+.env.*
+!.env.example
+*credentials*
+*session*
+*token*
+# macOS
+.DS_Store
