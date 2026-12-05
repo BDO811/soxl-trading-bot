@@ -42,3 +42,27 @@ Mac Studio Python service, persistent SQLite state, Fidelity integration subject
 Live order submission is **disabled** until brokerage access, order reconciliation, partial-fill handling, price-feed freshness, session expiration, account checks, duplicate prevention, position/risk limits, emergency stop, and monitoring have been validated with user approval. A local Pause command does not cancel brokerage orders.
 
 See `AGENTS.md` for coding guidance and `docs/PLAN.md` for implementation milestones.
+
+## Install the paper simulator on your Mac
+
+From your checkout, run the following commands. Stop any foreground copy in
+its Terminal with Control-C before installing. The simulator uses loopback
+port 8765.
+
+```bash
+python3 -m unittest discover -s tests -v
+bash scripts/install-paper-launch-agent.sh
+```
+
+The LaunchAgent starts at macOS login and restarts after a crash. The agent
+uses a separate database in `~/Library/Application Support/SOXL Paper Bot/`.
+To retain old simulation history, use SQLite's backup command on the old
+database to copy it there before the first install. To unload the agent, run
+`launchctl bootout "gui/$(id -u)/com.athemventures.soxl-paper"`.
+
+Set Shares available below 1,000 when feeding a simulated quote to exercise
+partial fills. The sell leg waits for all 1,000 shares to fill on the buy
+leg. Each quote submission is a separate simulated market event. Stop and
+Pause both freeze simulation progress and preserve the active cycle. Start
+resumes it. Daily and monthly totals use UTC. Older cycles without a saved
+completion time contribute to cumulative profit only.

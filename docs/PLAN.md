@@ -40,3 +40,17 @@
 - Profit needs actual fill quantities and execution prices, costs, and fees. The $1 gain is a target spread, not guaranteed.
 - GTC and conditional orders may expire or be adjusted by broker rules.
 - Browser session expiration or service loss must not cause duplicate submissions.
+
+## Fidelity verification
+
+Fidelity's [conditional orders help](https://www.fidelity.com/webcontent/ap002390-mlo-content/20.01/help/learn_trading_conditional.shtml)
+documents unique order IDs for both legs and requires a complete primary
+fill before releasing the secondary. Its
+[order types FAQ](https://scs.fidelity.com/trading/faqs-order-types)
+describes a shared 180-day GTC window for an OTO. An eligible order may
+expire while partially filled and require reconciliation.
+
+[Published access terms](https://prime.fidelity.com/terms-of-use) restrict
+third-party automated or repeated access without Fidelity authorization.
+An authorized interface for this retail account, including any automated
+preview requests, still needs confirmation from Fidelity before connecting.
